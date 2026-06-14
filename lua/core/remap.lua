@@ -36,7 +36,11 @@ vim.keymap.set( "i", "<C-v>", "<Escape>h<S-v>\"*pi", { desc = "Paste to clipboar
 vim.keymap.set( "n", "<leader>ff", "<cmd>Telescope find_files<cr>", { desc = "Find files" } )
 vim.keymap.set( "n", "<leader>fw", "<cmd>Telescope live_grep<cr>", { desc = "Grep files" } )
 vim.keymap.set( "n", "<leader>fg", "<cmd>Telescope live_grep_args<cr>", { desc = "Grep files (args)" } )
+-- live_grep in current directory of open file
+vim.keymap.set( "n", "<leader>fh", "<cmd>Telescope live_grep_args search_dirs=%:p:h<cr>", { desc = "Grep files (current dir)" } )
 vim.keymap.set( "n", "<leader>fr", "<cmd>Telescope resume<cr>", { desc = "Resume Telescope search" } )
+-- Telescope buffers
+vim.keymap.set( "n", "<leader>fb", "<cmd>Telescope buffers<cr>", { desc = "Find buffers" } )
 
 -- Buffers
 vim.keymap.set( "n", "<Tab>", "<cmd>bnext<cr>", { desc = "Next buffer" } )
@@ -72,6 +76,10 @@ vim.keymap.set( "n", "<A-e>", "<cmd> lua vim.lsp.buf.code_action() <CR>", { desc
 -- Navigating through change hunks
 vim.keymap.set( "n", "<leader>h", "[c", { desc = "Go to the previous change hunk." } )
 vim.keymap.set( "n", "<leader>j", "]c", { desc = "Go to the next change hunk." } )
+
+-- Copilot accept edit
+vim.keymap.set( "i", "<C-a>", "copilot#Accept('\\<CR>')", { expr = true, replace_keycodes = false, desc = "Accept copilot suggestion" } )
+vim.g.copilot_no_tab_map = true
 
 -- Harpoon related keybindings
 vim.keymap.set( "n", "<A-m>", "<cmd> lua require(\"harpoon.mark\").add_file() <CR>", { desc = "Add file to harpoon." } )
