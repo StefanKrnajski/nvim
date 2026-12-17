@@ -30,6 +30,7 @@ return {
         end,
       },
       select_behavior = cmp.SelectBehavior.Insert,
+      preselect = cmp.PreselectMode.None,
       sources = {
         { name = "nvim_lsp_signature_help" },
         { name = "nvim_lsp" },
@@ -37,7 +38,7 @@ return {
         { name = "path" },
       },
       mapping = cmp.mapping.preset.insert({
-        ["<CR>"] = cmp.mapping.confirm({ select = true }),
+        ["<CR>"] = cmp.mapping.confirm({ select = false }),
         ["<Tab>"] = cmp.mapping(function(fallback)
           if cmp.visible() then
             cmp.select_next_item()

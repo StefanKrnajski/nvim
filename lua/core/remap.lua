@@ -1,7 +1,21 @@
 vim.g.mapleader = " "
 
--- Neotree toggle
-vim.keymap.set( "n", "<leader>e", "<cmd>Neotree toggle<cr>", { desc = "Toggle Neotree" } )
+-- File browser
+local function mini_files_path()
+  local path = vim.api.nvim_buf_get_name(0)
+  if path ~= "" and vim.uv.fs_stat(path) then return path end
+end
+vim.keymap.set("n", "<leader>e", function()
+  local files = require("mini.files")
+  if not files.close() then files.open(mini_files_path()) end
+end, { desc = "Toggle mini.files" })
+vim.keymap.set("n", "<leader>E", function()
+  local files = require("mini.files")
+  files.close()
+  files.open(mini_files_path(), false)
+end, { desc = "Reset and open mini.files" })
+vim.keymap.set("n", "<leader>ot", "<cmd>OverseerToggle<cr>", { desc = "Toggle task list" })
+vim.keymap.set("n", "<leader>or", "<cmd>OverseerRun<cr>", { desc = "Run task" })
 
 -- Save
 vim.keymap.set( "n", "<C-s>", "<cmd>w<cr>", { desc = "Save" } )
@@ -34,6 +48,7 @@ vim.keymap.set( "i", "<C-v>", "<Escape>h<S-v>\"*pi", { desc = "Paste to clipboar
 
 -- Telescope
 vim.keymap.set( "n", "<leader>ff", "<cmd>Telescope find_files<cr>", { desc = "Find files" } )
+vim.keymap.set("n", "<leader>fF", "<cmd>Telescope find_files hidden=true no_ignore=true<cr>", { desc = "Find hidden files" })
 vim.keymap.set( "n", "<leader>fw", "<cmd>Telescope live_grep<cr>", { desc = "Grep files" } )
 vim.keymap.set( "n", "<leader>fg", "<cmd>Telescope live_grep_args<cr>", { desc = "Grep files (args)" } )
 -- live_grep in current directory of open file
@@ -95,6 +110,8 @@ vim.keymap.set( "v", "<leader>/", "<ESC><cmd>lua require('Comment.api').toggle.l
 vim.keymap.set( "n", "<leader>cr", "<cmd> lua vim.lsp.buf.rename() <CR>", { desc = "Rename" } )
 vim.keymap.set( "n", "gd", "<cmd> lua vim.lsp.buf.definition() <CR>", { desc = "Go to definition" } )
 vim.keymap.set( "n", "gD", "<cmd> lua vim.lsp.buf.declaration() <CR>", { desc = "Go to declaration" } )
+vim.keymap.set("n", "<leader>cf", "<cmd>lua vim.lsp.buf.format()<cr>", { desc = "Format document" })
+vim.keymap.set("n", "<leader>ca", "<cmd>lua vim.lsp.buf.code_action()<cr>", { desc = "Code actions" })
 -- Go to definition (C#)
 -- TODO: Figure out how to get this to work only in c# related files.
 -- vim.keymap.set( "n", "gd", "<cmd> lua require(\"omnisharp_extended\").lsp_definitions() <CR>" )
