@@ -38,13 +38,13 @@ vim.keymap.set( "n", "<C-j>", "<C-w>j", { desc = "Navigate to left window" } )
 vim.keymap.set( "n", "<C-k>", "<C-w>k", { desc = "Navigate to right window" } )
 
 -- Copy to system clipboard
-vim.keymap.set( "n", "<C-c>", "<S-v>\"*y", { desc = "Copy to clipboard" } )
-vim.keymap.set( "v", "<C-c>", "\"*y", { desc = "Copy from clipboard" } )
+vim.keymap.set("n", "<C-c>", '"+yy', { desc = "Copy line to clipboard" })
+vim.keymap.set("v", "<C-c>", '"+y', { desc = "Copy selection to clipboard" })
 
 -- Paste from system clipboard
-vim.keymap.set( "n", "<C-v>", "\"*p", { desc = "Paste to clipboard" } )
-vim.keymap.set( "v", "<C-v>", "\"*p", { desc = "Paste to clipboard" } )
-vim.keymap.set( "i", "<C-v>", "<Escape>h<S-v>\"*pi", { desc = "Paste to clipboard" } )
+vim.keymap.set("n", "<C-v>", '"+p', { desc = "Paste from clipboard" })
+vim.keymap.set("v", "<C-v>", '"+p', { desc = "Paste from clipboard" })
+vim.keymap.set("i", "<C-v>", '<Escape>h<S-v>"+pi', { desc = "Paste from clipboard" })
 
 -- Telescope
 vim.keymap.set( "n", "<leader>ff", "<cmd>Telescope find_files<cr>", { desc = "Find files" } )
