@@ -1,5 +1,22 @@
+local function mini_files_path()
+  local path = vim.api.nvim_buf_get_name(0)
+  if path ~= "" and vim.uv.fs_stat(path) then return path end
+end
+
 return {
   "echasnovski/mini.files",
+  lazy = false,
+  keys = {
+    { "<leader>e", function()
+      local files = require("mini.files")
+      if not files.close() then files.open(mini_files_path()) end
+    end, desc = "Toggle mini.files" },
+    { "<leader>E", function()
+      local files = require("mini.files")
+      files.close()
+      files.open(mini_files_path(), false)
+    end, desc = "Reset and open mini.files" },
+  },
   version = false,
   config = function()
     require("mini.files").setup()

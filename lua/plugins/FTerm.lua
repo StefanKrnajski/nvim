@@ -1,5 +1,10 @@
 return {
   "numToStr/FTerm.nvim",
+  lazy = false,
+  keys = {
+    { "<A-i>", "<cmd> lua require(\"FTerm\").toggle() <CR>", desc = "Toggle floating terminal" },
+    { "<A-i>", "<C-\\><C-n><cmd> lua require(\"FTerm\").toggle() <CR>", desc = "Toggle floating terminal", mode = "t" },
+  },
   config = function()
     require("FTerm").setup{
         ---Filetype of the terminal buffer
