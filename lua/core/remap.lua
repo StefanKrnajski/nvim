@@ -30,8 +30,9 @@ vim.keymap.set("v", "<C-v>", '"+p', { desc = "Paste from clipboard" })
 vim.keymap.set("i", "<C-v>", '<Escape>h<S-v>"+pi', { desc = "Paste from clipboard" })
 
 -- Buffers
-vim.keymap.set( "n", "<Tab>", "<cmd>bnext<cr>", { desc = "Next buffer" } )
-vim.keymap.set( "n", "<S-Tab>", "<cmd>bprev<cr>", { desc = "Previous buffer" } )
+-- Terminals can send Ctrl-I as Tab, so leave plain Tab available for the jumplist.
+vim.keymap.set( "n", "<Leader><Tab>", "<cmd>bnext<cr>", { desc = "Next buffer" } )
+vim.keymap.set( "n", "<Leader><S-Tab>", "<cmd>bprev<cr>", { desc = "Previous buffer" } )
 vim.keymap.set( "n", "<Leader>x", "<cmd>bd<cr>", { desc = "Delete buffer" } )
 vim.keymap.set( "n", "<Leader>b", "<cmd>e#<cr>", { desc = "Previous buffer" } )
 
